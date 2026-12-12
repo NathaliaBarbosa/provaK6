@@ -13,8 +13,8 @@ Projeto de testes de performance desenvolvido com **K6** para validar o comporta
      git clone https://github.com/tiagotaq/ecommerce_performance_lab_api.git
      ```
      cd ecommerce_performance_lab_api
-     npm install
-     npm start
+  - npm install
+  - npm start
 2. **K6**:
    - Instale o [Grafana K6](https://k6.io/docs/get-started/installation/) (v0.50+ suporta resolução automática de extensões).
 
@@ -26,7 +26,7 @@ Todos os arquivos de requisição e teste leem a URL base dinamicamente por meio
 ```javascript
 const baseUrl = __ENV.BASE_URL || 'http://localhost:3000';
 ```
-- **Valor padrão**: Caso nenhuma variável seja informada no comando de execução K6 run no terminar, os testes apontam automaticamente para `http://localhost:3000`.
+- **Valor padrão**: Caso nenhuma variável seja informada no comando de execução K6 run no terminal, os testes apontam automaticamente para `http://localhost:3000`.
 - **Execução em outro ambiente/porta**: Passe a flag `-e BASE_URL=<URL_DESEJADA>` no comando de execução:
   ```bash
   k6 run -e BASE_URL=http://localhost:3000 test.js
