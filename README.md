@@ -7,13 +7,14 @@ Projeto de testes de performance desenvolvido com **K6** para validar o comporta
 ## Pré-requisitos e Configuração de Dependências
 
 1. **API de eCommerce (`commerce_performance_lab_api`)**:
+   -https://github.com/tiagotaq/ecommerce_performance_lab_api.git
    - Clone e inicialize a API alvo localmente (padrão em `http://localhost:3000`):
      ```bash
-     git clone [https://github.com/tiagotaq/ecommerce_performance_lab_api.git](https://github.com/tiagotaq/ecommerce_performance_lab_api.git)
+     git clone https://github.com/tiagotaq/ecommerce_performance_lab_api.git
+     ```
      cd ecommerce_performance_lab_api
      npm install
      npm start
-     ```
 2. **K6**:
    - Instale o [Grafana K6](https://k6.io/docs/get-started/installation/) (v0.50+ suporta resolução automática de extensões).
 
@@ -25,10 +26,10 @@ Todos os arquivos de requisição e teste leem a URL base dinamicamente por meio
 ```javascript
 const baseUrl = __ENV.BASE_URL || 'http://localhost:3000';
 ```
-- **Valor padrão**: Caso nenhuma variável seja informada, os testes apontam automaticamente para `http://localhost:3000`.
+- **Valor padrão**: Caso nenhuma variável seja informada no comando de execução K6 run no terminar, os testes apontam automaticamente para `http://localhost:3000`.
 - **Execução em outro ambiente/porta**: Passe a flag `-e BASE_URL=<URL_DESEJADA>` no comando de execução:
   ```bash
-  k6 run -e BASE_URL=http://localhost:3000 tests/test.js
+  k6 run -e BASE_URL=http://localhost:3000 test.js
   ```
 
 ---
@@ -56,13 +57,16 @@ k6 run modelo_Aberto_Test.js
 ### 3. Executar Gerando o Relatório HTML (Web Dashboard)
 ## Como executar o dashboard
 
-Os comandos abaixo devem ser utilizados no git bash, caso pretenda utilizar no cmd no windows por exemplo peça para a IA adaptar.
+Os comandos abaixo devem ser utilizados no git bash, caso pretenda utilizar no cmd do windows por exemplo peça para a IA adaptar.
 
-**Modelo fechado**
+**Modelo fechado:**
+```
 K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=Relatorio-trabalho-final-K6.html K6_WEB_DASHBOARD_PERIOD=3s  k6 run test.js
-
-**Modelo aberto**
+``` 
+**Modelo aberto:**
+```
 K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=Relatorio-modelo-aberto-trabalho-final-K6.html K6_WEB_DASHBOARD_PERIOD=3s k6 run modelo_Aberto_Test.js
+```
 
 **Os dashboards gerados se encontram dentro da pasta Report**
 
@@ -121,6 +125,8 @@ K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=Relatorio-modelo-aberto-trabalho-f
 ---
 
 ## Resultados Principais das Execuções
+
+**Documento com o nome "Trabalho Final– Desafio de Testes de Performance com K6" esta com as imagens das execuções e arquivo se encontra zipado e anexado no site da pós**
 
 ### 1. Execução — Modelo Fechado (`k6 run test.js`)
 - **Duração total:** `56.2s` | **VUs máximos:** `25` (`10` em `grupo_de_usuarios` + até `15` em `grupo_modelo_fechado`)
